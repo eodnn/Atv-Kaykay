@@ -1,0 +1,28 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { background-color: #e2e8f0; font-family: 'Segoe UI', sans-serif; color: #333; }
+
+/* Cabeçalho */
+#cabecalho { background: linear-gradient(135deg, #FF7300, #FF9900); color: white; padding: 50px 20px; text-align: center; }
+#nome-personagem { font-size: 3rem; text-transform: uppercase; }
+
+/* Conteúdo Principal */
+#conteudo-principal { background: #ffffff; max-width: 900px; margin: -30px auto 50px; padding: 40px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+
+/* Seção de Apresentação (Flexbox) */
+#secao-apresentacao { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+#imagem-personagem { border-radius: 50%; width: 250px; height: 250px; object-fit: cover; border: 6px solid #FF7300; }
+
+/* Seção de Atributos (Grid) */
+#grade-atributos { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin-top: 20px; }
+.card-atributo { background: #f8f9fa; padding: 20px; border-radius: 10px; text-align: center; border: 2px solid #e2e8f0; }
+
+/* Botão de Navegação */
+.btn-navegar { 
+    display: inline-block; padding: 15px 30px; background-color: #6C3FC5; color: white; 
+    text-decoration: none; border-radius: 50px; font-weight: bold; transition: 0.3s; 
+}
+.btn-navegar:hover { background-color: #4A2A8A; transform: scale(1.05); }
+
+/* Rodapé */
+#rodape { text-align: center; padding: 30px; background: #333; color: white; margin-top: 50px; }

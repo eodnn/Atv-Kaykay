@@ -1,0 +1,310 @@
+/* ============================================================
+   RESET E ANIMAÇÃO DE TRANSIÇÃO (O EFEITO DE PÁGINA)
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Animação estilizada para quando a página carregar */
+@keyframes slideFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   1. ESTILOS GERAIS DA PÁGINA
+   ============================================================ */
+body {
+    background-color: #e2e8f0; /* Mesmo fundo para manter o site coerente */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+    animation: slideFadeIn 0.8s ease-out; /* Ativa a animação de transição */
+}
+
+/* ============================================================
+   2. CABEÇALHO  →  #cabecalho
+   ============================================================ */
+#cabecalho {
+    /* Gradiente Azul profundo inspirado na armadura do Vegeta */
+    background: linear-gradient(135deg, #0A285F, #1C4598);
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#nome-personagem {
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+    color: #F1C40F; /* Dourado Saiyajin */
+}
+
+#titulo-personagem {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+/* ============================================================
+   3. CONTEÚDO PRINCIPAL  →  #conteudo-principal
+   ============================================================ */
+#conteudo-principal {
+    background: #ffffff;
+    max-width: 900px;
+    margin: -30px auto 50px; 
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+}
+
+/* ============================================================
+   5. TÍTULOS DE SEÇÃO  →  .titulo-secao
+   ============================================================ */
+.titulo-secao {
+    color: #0A285F; 
+    border-bottom: 3px solid #F1C40F; /* Linha amarela */
+    padding-bottom: 10px;
+    margin: 40px 0 20px;
+    text-transform: uppercase;
+    font-size: 1.6rem;
+}
+
+/* ============================================================
+   4. SEÇÃO DE APRESENTAÇÃO
+   ============================================================ */
+#secao-apresentacao {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap; 
+}
+
+#bloco-imagem {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+}
+
+#imagem-personagem {
+    border: 6px solid #0A285F; 
+    border-radius: 50%; 
+    width: 280px; 
+    height: 280px;
+    object-fit: cover;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s ease;
+}
+
+#imagem-personagem:hover {
+    transform: scale(1.05) rotate(2deg); /* Efeito de zoom e leve giro */
+}
+
+.legenda {
+    font-size: 0.9rem;
+    color: #777;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+#bloco-descricao {
+    flex: 2;
+    min-width: 300px;
+}
+
+.texto-descricao {
+    margin-bottom: 15px;
+    text-align: justify;
+    font-size: 1.05rem;
+}
+
+/* ============================================================
+   7. SEÇÃO DE ATRIBUTOS
+   ============================================================ */
+#grade-atributos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.card-atributo {
+    background: #f8f9fa;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px 10px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.card-atributo:hover {
+    border-color: #0A285F;
+    background: #f4f8ff;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 10px rgba(10, 40, 95, 0.1);
+}
+
+.icone-atributo {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.nome-atributo {
+    display: block;
+    font-weight: bold;
+    color: #555;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.valor-atributo {
+    display: block;
+    font-size: 1.5rem;
+    color: #F1C40F;
+    font-weight: 900;
+    margin-top: 5px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+}
+
+/* ============================================================
+   8. SEÇÃO DE HABILIDADES
+   ============================================================ */
+#lista-habilidades {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-habilidade {
+    display: flex;
+    gap: 25px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-left: 6px solid #0A285F; /* Azul nas habilidades */
+    border-radius: 8px;
+    padding: 20px;
+    align-items: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+.info-habilidade {
+    flex: 1;
+    min-width: 250px;
+}
+
+.nome-habilidade {
+    color: #0A285F;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+.tipo-habilidade {
+    display: inline-block;
+    background: #0A285F;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.descricao-habilidade {
+    font-size: 0.95rem;
+    color: #444;
+}
+
+/* ============================================================
+   9. SEÇÃO DE CURIOSIDADES
+   ============================================================ */
+#lista-curiosidades {
+    padding-left: 20px;
+}
+
+.item-curiosidade {
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.item-curiosidade::marker {
+    color: #F1C40F;
+    font-size: 1.2rem;
+}
+
+/* ============================================================
+   10. SEÇÃO DE FRASES
+   ============================================================ */
+#secao-frases {
+    background: #f4f8ff;
+    padding: 40px 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 50px;
+    border: 2px dashed #0A285F;
+}
+
+#frase-personagem {
+    font-size: 2.2rem;
+    font-style: italic;
+    font-weight: bold;
+    color: #0A285F;
+    margin-bottom: 15px;
+}
+
+#autor-frase {
+    font-size: 1.2rem;
+    color: #F1C40F;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   BOTÃO DE NAVEGAÇÃO
+   ============================================================ */
+.btn-navegar {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: #0A285F; 
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.btn-navegar:hover {
+    background-color: #F1C40F;
+    color: #0A285F;
+    transform: translateY(-3px) scale(1.05); /* Botão levanta e cresce */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+/* ============================================================
+   11. RODAPÉ
+   ============================================================ */
+#rodape {
+    background: #0A285F;
+    color: #e2e8f0;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+#nome-aluno {
+    color: #F1C40F;
+    font-weight: bold;
+}
